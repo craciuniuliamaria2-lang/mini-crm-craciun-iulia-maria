@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#183c38">
+  <title>CRM — Crăciun Iulia Maria</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #203532;
+      --muted: #6f7d78;
+      --paper: #f5f4ee;
+      --card: #fffefa;
+      --line: #e7e8df;
+      --green: #183c38;
+      --green-2: #2c5b51;
+      --gold: #c89a42;
+      --gray-state: #e7e9e9;
+      --yellow-state: rgba(245, 199, 74, .24);
+      --signed-state: rgba(91, 174, 123, .22);
+      --radius: 18px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); }
+    button, input, select { font: inherit; }
+    .masthead {
+      background: var(--green); color: #fffefa;
+      padding: max(24px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) 25px max(18px, env(safe-area-inset-left));
+    }
+    .masthead-inner, main { width: min(1180px, 100%); margin: 0 auto; }
+    .masthead-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .eyebrow { margin: 0 0 4px; color: #d7ddc9; font-size: .73rem; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(1.55rem, 3vw, 2.15rem); letter-spacing: -.035em; }
+    .signature {
+      color: #f2d89e; font-family: "Segoe Script", "Brush Script MT", "Snell Roundhand", cursive;
+      font-size: clamp(1.45rem, 4vw, 2.45rem); font-weight: 500; line-height: 1.15;
+      transform: rotate(-3deg); white-space: nowrap;
+    }
+    main { padding: 25px 20px 46px; }
+    .intro { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 20px; }
+    .intro h2 { margin: 0 0 5px; font-size: 1.25rem; }
+    .intro p, .privacy-note { color: var(--muted); font-size: .9rem; margin: 0; }
+    .count-pill { border: 1px solid #dfe1d7; border-radius: 999px; padding: 8px 13px; color: var(--green-2); background: #fffefa; font-size: .84rem; white-space: nowrap; }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 19px; }
+    .metric { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 13px 15px; }
+    .metric span { display: block; color: var(--muted); font-size: .76rem; }
+    .metric strong { display: block; margin-top: 4px; font-size: 1.36rem; }
+    .toolbar { display: grid; grid-template-columns: minmax(200px, 1fr) 220px; gap: 10px; margin-bottom: 12px; }
+    .toolbar input, .toolbar select {
+      width: 100%; min-height: 46px; border: 1px solid #d9ddd5; border-radius: 12px;
+      padding: 10px 13px; background: #fffefa; color: var(--ink);
+    }
+    input:focus, select:focus, button:focus-visible, a:focus-visible, summary:focus-visible {
+      outline: 3px solid rgba(200, 154, 66, .52); outline-offset: 2px;
+    }
+    .notice { min-height: 1.3em; margin: 0 0 10px; color: #8b3c2f; font-size: .84rem; }
+    .table-wrap { overflow: visible; }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+    thead th { padding: 0 14px 5px; color: var(--muted); font-size: .73rem; text-align: left; text-transform: uppercase; letter-spacing: .1em; }
+    thead th:nth-child(1) { width: 36%; }
+    thead th:nth-child(2) { width: 39%; }
+    thead th:nth-child(3) { width: 25%; }
+    .contact-main td, .contact-actions td {
+      background: var(--card); border-top: 1px solid var(--line); border-bottom: 0;
+      padding: 15px 14px; vertical-align: top; transition: background-color .18s ease, color .18s ease;
+    }
+    .contact-main td:first-child { border-left: 1px solid var(--line); border-radius: 15px 0 0 0; }
+    .contact-main td:last-child { border-right: 1px solid var(--line); border-radius: 0 15px 0 0; }
+    .contact-actions td { border: 1px solid var(--line); border-top: 0; border-radius: 0 0 15px 15px; padding-top: 10px; }
+    .person-name { margin: 0 0 9px; font-size: 1.03rem; font-weight: 780; letter-spacing: -.015em; }
+    .person-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { display: inline-flex; align-items: center; border-radius: 999px; background: #f0f2ec; padding: 5px 8px; color: #52635d; font-size: .75rem; line-height: 1.25; }
+    .tag.school { border-radius: 8px; }
+    .details { color: #53645f; font-size: .83rem; }
+    .details summary { width: fit-content; color: var(--green-2); cursor: pointer; font-weight: 700; }
+    .details dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 10px; margin: 9px 0 0; }
+    .details dt { color: var(--muted); }
+    .details dd { margin: 0; overflow-wrap: anywhere; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .contact-link {
+      display: inline-flex; min-height: 42px; align-items: center; justify-content: center; gap: 7px;
+      border: 1px solid #dfe4dc; border-radius: 11px; background: #fffefa; color: var(--green);
+      padding: 8px 10px; text-decoration: none; font-size: .82rem; font-weight: 700;
+    }
+    .contact-link.whatsapp { border-color: #c9e6d1; background: #eff8f0; color: #17653a; }
+    .contact-link svg { width: 18px; height: 18px; flex: 0 0 auto; }
+    .phone-number { display: block; margin-top: 9px; color: var(--muted); font-size: .82rem; }
+    .action-layout { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .status-caption { color: var(--muted); font-size: .78rem; font-weight: 700; }
+    .status-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+    .status-button, .restore-button {
+      min-height: 40px; border: 1px solid #d7ddd7; border-radius: 10px; background: #fffefa;
+      padding: 8px 12px; color: var(--ink); cursor: pointer; font-size: .82rem; font-weight: 700;
+      -webkit-appearance: none; appearance: none;
+    }
+    .status-button[data-status="not-interested"] { color: #5f6667; }
+    .status-button[data-status="interested"] { color: #785912; }
+    .status-button[data-status="signed"] { color: #21613b; }
+    .status-button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px currentColor; }
+    .status-button:disabled { opacity: .46; cursor: not-allowed; }
+    .restore-button { border-color: transparent; background: transparent; color: var(--green-2); text-decoration: underline; }
+    .contact-main[data-state="not-interested"] td,
+    .contact-actions[data-state="not-interested"] td { background: var(--gray-state); color: #616969; }
+    .contact-main[data-state="interested"] td,
+    .contact-actions[data-state="interested"] td { background: var(--yellow-state); }
+    .contact-main[data-state="signed"] td,
+    .contact-actions[data-state="signed"] td { background: var(--signed-state); }
+    .contact-spacer td { height: 12px; padding: 0; border: 0; background: transparent !important; }
+    tr[hidden] { display: none; }
+    .empty-state { display: none; padding: 30px 12px; color: var(--muted); text-align: center; }
+    .empty-state.visible { display: block; }
+    .privacy-note { margin-top: 13px; font-size: .78rem; }
+    @media (max-width: 760px) {
+      main { padding: 20px 14px 34px; }
+      .masthead-inner { align-items: flex-start; }
+      .signature { max-width: 42%; white-space: normal; text-align: right; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .metric { padding: 11px 12px; }
+      .toolbar { grid-template-columns: 1fr; }
+      table, tbody, tr, td { display: block; width: 100%; }
+      table { border-spacing: 0; }
+      thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+      .contact-main { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+      .contact-main td { border-radius: 0; padding: 12px; }
+      .contact-main td:first-child { grid-column: 1; grid-row: 1; border-radius: 15px 0 0 0; }
+      .contact-main td:last-child { grid-column: 2; grid-row: 1; border-radius: 0 15px 0 0; border-right: 1px solid var(--line); }
+      .contact-main td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+      .contact-links { flex-direction: column; }
+      .contact-link { min-width: 44px; padding: 9px; }
+      .contact-link .link-label { display: none; }
+      .phone-number { font-size: .7rem; overflow-wrap: anywhere; text-align: center; }
+      .contact-actions td { padding: 11px 12px 12px; }
+      .contact-spacer { display: none; }
+      .action-layout { align-items: flex-start; flex-direction: column; }
+      .status-buttons { width: 100%; display: grid; grid-template-columns: 1fr; }
+      .status-button, .restore-button { width: 100%; min-height: 44px; text-align: center; }
+    }
+    @media (max-width: 390px) {
+      .signature { font-size: 1.18rem; }
+      .masthead-inner { gap: 8px; }
+      .tag { font-size: .71rem; }
+      .details dl { grid-template-columns: 1fr; gap: 2px; }
+      .details dd { margin-bottom: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div>
+        <p class="eyebrow">Agenda de contacte</p>
+        <h1>CRM de admitere</h1>
+      </div>
+      <div class="signature" aria-label="Crăciun Iulia Maria">Crăciun Iulia Maria</div>
+    </div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="list-title">
+      <div>
+        <h2 id="list-title">Persoane înscrise</h2>
+        <p>Contactează, urmărește interesul și actualizează statusul fiecărei persoane.</p>
+      </div>
+      <div class="count-pill" id="visible-count" aria-live="polite"></div>
+    </section>
+    <section class="metrics" aria-label="Situația contactelor">
+      <div class="metric"><span>Total persoane</span><strong id="metric-total">0</strong></div>
+      <div class="metric"><span>De contactat</span><strong id="metric-new">0</strong></div>
+      <div class="metric"><span>Interesate</span><strong id="metric-interested">0</strong></div>
+      <div class="metric"><span>Contracte semnate</span><strong id="metric-signed">0</strong></div>
+    </section>
+    <section class="toolbar" aria-label="Căutare și filtre">
+      <input id="search" type="search" placeholder="Caută nume, liceu sau telefon" aria-label="Caută contacte">
+      <select id="filter" aria-label="Filtrează după status">
+        <option value="all">Toate statusurile</option>
+        <option value="new">De contactat</option>
+        <option value="interested">Este interesat</option>
+        <option value="not-interested">Nu este interesat</option>
+        <option value="signed">Contract semnat</option>
+      </select>
+    </section>
+    <p class="notice" id="notice" role="status" aria-live="polite"></p>
+    <div class="table-wrap">
+      <table aria-label="Tabel contacte CRM">
+        <thead><tr><th scope="col">Persoană</th><th scope="col">Date din formular</th><th scope="col">Contact direct</th></tr></thead>
+        <tbody id="contacts"></tbody>
+      </table>
+      <div class="empty-state" id="empty">Nu există rezultate pentru căutarea selectată.</div>
+    </div>
+    <p class="privacy-note">CRM-ul nu transmite datele către un server; statusurile se păstrează local dacă browserul permite. Apelul și WhatsApp se deschid prin aplicațiile disponibile pe dispozitiv.</p>
+  </main>
+  <script type="application/json" id="crm-data">[{"id": "17", "surname": "Băncilă", "firstName": "Andra-Maria", "name": "Băncilă Andra-Maria", "age": 20, "city": "constanta", "school": "i.n roman", "phone": "0761461177", "started": "28.10.2026 13:16", "completed": "28.10.2026 13:16", "modified": "", "sourceName": ""}, {"id": "18", "surname": "Mirt", "firstName": "Cristina-Andreea", "name": "Mirt Cristina-Andreea", "age": 20, "city": "Cernavodă", "school": "Liceul teoretic Anghel Saligny", "phone": "0766665042", "started": "28.10.2026 13:16", "completed": "28.10.2026 13:17", "modified": "", "sourceName": ""}, {"id": "19", "surname": "Luncanu", "firstName": "Mariangela", "name": "Luncanu Mariangela", "age": 20, "city": "Constanța", "school": "Liceul ,, Ioan N Roman’’", "phone": "0769156691", "started": "28.10.2026 13:16", "completed": "28.10.2026 13:17", "modified": "", "sourceName": ""}, {"id": "20", "surname": "Bucur", "firstName": "Diana-Andreea", "name": "Bucur Diana-Andreea", "age": 21, "city": "Comuna Borcea, Județul Călărași", "school": "Liceul Tehnologic de Industrie Alimentară Fetești", "phone": "0785508252", "started": "28.10.2026 13:16", "completed": "28.10.2026 13:17", "modified": "", "sourceName": ""}, {"id": "21", "surname": "Ceapă", "firstName": "Maria Alexandra", "name": "Ceapă Maria Alexandra", "age": 20, "city": "Constanța", "school": "Colegiul Comercial Carol I", "phone": "0773775465", "started": "28.10.2026 13:16", "completed": "28.10.2026 13:17", "modified": "", "sourceName": ""}, {"id": "22", "surname": "Stoica", "firstName": "Karla Elena", "name": "Stoica Karla Elena", "age": 19, "city": "Constanța", "school": "Colegiu Național Mihai Eminescu", "phone": "0731020228", "started": "28.10.2026 13:16", "completed": "28.10.2026 13:17", "modified": "", "sourceName": ""}, {"id": "23", "surname": "Șerban", "firstName": "Ana - Maria", "name": "Șerban Ana - Maria", "age": 20, "city": "Isaccea", "school": "Liceul Teoretic “Constantin Brătescu” Isaccea", "phone": "0753890859", "started": "28.10.2026 13:16", "completed": "28.10.2026 13:17", "modified": "", "sourceName": ""}, {"id": "24", "surname": "Caraș", "firstName": "Gabriela", "name": "Caraș Gabriela", "age": 20, "city": "Fetesti", "school": "liceul tehnologic de industrie alimentară Fetești", "phone": "0728531463", "started": "28.10.2026 13:16", "completed": "28.10.2026 13:17", "modified": "", "sourceName": ""}, {"id": "25", "surname": "Mirea", "firstName": "Cristiana-Maria", "name": "Mirea Cristiana-Maria", "age": 20, "city": "Corbu", "school": "Liceul Teoretic „George Călinescu”", "phone": "0729334668", "started": "28.10.2026 13:16", "completed": "28.10.2026 13:17", "modified": "", "sourceName": ""}, {"id": "26", "surname": "Haralambie", "firstName": "Elena Izabela", "name": "Haralambie Elena Izabela", "age": 20, "city": "Cernavoda", "school": "Liceul Teoretic Anghel Saligny", "phone": "0773947758", "started": "28.10.2026 13:16", "completed": "28.10.2026 13:17", "modified": "", "sourceName": ""}, {"id": "27", "surname": "Mișilaricu", "firstName": "Karina-Georgiana", "name": "Mișilaricu Karina-Georgiana", "age": 20, "city": "Constanța", "school": "Liceul Teoretic George Călinescu Constanța", "phone": "0773850846", "started": "28.10.2026 13:16", "completed": "28.10.2026 13:17", "modified": "", "sourceName": ""}, {"id": "28", "surname": "Nani", "firstName": "Ana Isabel", "name": "Nani Ana Isabel", "age": 20, "city": "Sarichioi jud. Tulcea", "school": "Colegiul Economic Delta Dunarii", "phone": "0758942767", "started": "28.10.2026 13:16", "completed": "28.10.2026 13:17", "modified": "", "sourceName": ""}, {"id": "29", "surname": "Dinică", "firstName": "Neli", "name": "Dinică Neli", "age": 21, "city": "Vâlcea", "school": "Liceul Preda Buzescu Berbești", "phone": "0744871009", "started": "28.10.2026 13:16", "completed": "28.10.2026 13:17", "modified": "", "sourceName": ""}, {"id": "30", "surname": "Echim", "firstName": "Alexandra", "name": "Echim Alexandra", "age": 21, "city": "Valeni, Cahul, Republica Moldova", "school": "Colegiul de Industrie Alimentară Elena Doamna", "phone": "0734384474", "started": "28.10.2026 13:16", "completed": "28.10.2026 13:17", "modified": "", "sourceName": ""}, {"id": "31", "surname": "Vlase", "firstName": "Bianca", "name": "Vlase Bianca", "age": 20, "city": "Tulcea", "school": "Colegiul Economic \"Delta  Dunării\"", "phone": "0746498342", "started": "28.10.2026 13:16", "completed": "28.10.2026 13:18", "modified": "", "sourceName": ""}, {"id": "32", "surname": "Sîngheorghe", "firstName": "Mihăiță", "name": "Sîngheorghe Mihăiță", "age": 21, "city": "Plopeni", "school": "Liceul tehnologic Topraisar", "phone": "+40 769 296 298", "started": "28.10.2026 13:16", "completed": "28.10.2026 13:18", "modified": "", "sourceName": ""}, {"id": "33", "surname": "Vicol", "firstName": "Alisa", "name": "Vicol Alisa", "age": 20, "city": "Republica Moldova, Anenii Noi", "school": "Instituția de Învățământ Liceul Teoretic “Andrei Straista “", "phone": "0744344317", "started": "28.10.2026 13:18", "completed": "28.10.2026 13:19", "modified": "", "sourceName": ""}]</script>
+  <script>
+    "use strict";
+    const records = JSON.parse(document.getElementById("crm-data").textContent);
+    const tableBody = document.getElementById("contacts");
+    const searchInput = document.getElementById("search");
+    const filterSelect = document.getElementById("filter");
+    const notice = document.getElementById("notice");
+    const STORAGE_KEY = "stoica-karla-crm-status-v1";
+    const stateLabels = {
+      "not-interested": "Nu este interesat",
+      "interested": "Este interesat",
+      "signed": "Contract semnat"
+    };
+    const validStates = new Set(["new", "not-interested", "interested", "signed"]);
+    let statuses = {};
+    let storageAvailable = true;
+
+    function showNotice(message) {
+      notice.textContent = message;
+    }
+    function loadStatuses() {
+      try {
+        const saved = window.localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+            for (const [id, state] of Object.entries(parsed)) {
+              if (validStates.has(state) && state !== "new") statuses[id] = state;
+            }
+          }
+          else showNotice("Statusurile salvate nu au un format valid; poți selecta din nou statusurile.");
+        }
+      } catch (error) {
+        storageAvailable = false;
+        showNotice("Browserul nu permite salvarea statusurilor locale. Statusurile vor rămâne active doar până la închiderea paginii.");
+      }
+    }
+    function persistStatuses() {
+      if (!storageAvailable) return;
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(statuses));
+      } catch (error) {
+        storageAvailable = false;
+        showNotice("Nu am putut salva statusurile în browser; modificările curente rămân vizibile până la închiderea paginii.");
+      }
+    }
+    function addText(parent, tag, className, text) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      element.textContent = text;
+      parent.appendChild(element);
+      return element;
+    }
+    function addContactLink(parent, kind, href, label, icon) {
+      const link = document.createElement("a");
+      link.className = "contact-link " + kind;
+      link.href = href;
+      link.setAttribute("aria-label", label);
+      if (kind === "whatsapp") {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
+      link.innerHTML = icon;
+      const span = document.createElement("span");
+      span.className = "link-label";
+      span.textContent = kind === "whatsapp" ? "WhatsApp" : "Apelează";
+      link.appendChild(span);
+      parent.appendChild(link);
+    }
+    const phoneIcon = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.1 3.8 9.5 3c.6-.2 1.2.1 1.4.7l1.1 3.1c.2.5 0 1-.4 1.4L10 9.7a14 14 0 0 0 4.3 4.3l1.5-1.6c.4-.4.9-.5 1.4-.3l3.1 1.1c.6.2.9.8.7 1.4l-.8 2.4c-.3.8-1 1.3-1.8 1.3A16 16 0 0 1 4.5 5.6c0-.8.5-1.5 1.3-1.8l1.3-.0Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const whatsappIcon = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.7a8.1 8.1 0 0 1-12 7.1L4 20l1.2-3.8a8.1 8.1 0 1 1 14.8-4.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 8.3c.2-.4.4-.4.7-.4h.4c.2 0 .3.1.4.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.3-.1.5.5.9 1.3 1.6 2.2 2.1.2.1.4.1.5-.1l.7-.8c.2-.2.3-.2.6-.1l1.5.7c.3.1.4.2.4.4 0 .3-.2 1-.7 1.3-.5.4-1.1.5-1.8.3-.7-.2-1.6-.6-2.7-1.6-1.3-1.1-2.1-2.4-2.3-3.1-.2-.7 0-1.4.2-1.8Z" fill="currentColor"/></svg>';
+
+    function renderRecord(record) {
+      const state = statuses[record.id] || "new";
+      const mainRow = document.createElement("tr");
+      mainRow.className = "contact-main";
+      mainRow.dataset.id = record.id;
+      mainRow.dataset.state = state;
+      const personCell = document.createElement("td");
+      personCell.dataset.label = "Persoană";
+      addText(personCell, "h3", "person-name", record.name);
+      const meta = document.createElement("div");
+      meta.className = "person-meta";
+      if (record.age !== null) addText(meta, "span", "tag", record.age + " ani");
+      if (record.city) addText(meta, "span", "tag", record.city);
+      if (record.school) addText(meta, "span", "tag school", record.school);
+      personCell.appendChild(meta);
+      mainRow.appendChild(personCell);
+
+      const detailsCell = document.createElement("td");
+      detailsCell.dataset.label = "Date din formular";
+      const details = document.createElement("details");
+      details.className = "details";
+      const summary = addText(details, "summary", "", "Detalii din formular");
+      summary.setAttribute("aria-label", "Detalii suplimentare din formular pentru " + record.name);
+      const dl = document.createElement("dl");
+      const extraFields = [
+        ["ID", record.id],
+        ["Înregistrat", record.started],
+        ["Completat", record.completed],
+        ["Ultima modificare", record.modified],
+        ["Nume în formular", record.sourceName]
+      ];
+      for (const [label, value] of extraFields) {
+        if (!value) continue;
+        addText(dl, "dt", "", label);
+        addText(dl, "dd", "", value);
+      }
+      details.appendChild(dl);
+      detailsCell.appendChild(details);
+      mainRow.appendChild(detailsCell);
+
+      const contactCell = document.createElement("td");
+      contactCell.dataset.label = "Contact direct";
+      const links = document.createElement("div");
+      links.className = "contact-links";
+      const phoneParts = record.phone.replace(/\D/g, "");
+      const international = phoneParts.startsWith("0") ? "40" + phoneParts.slice(1) : phoneParts;
+      if (phoneParts) {
+        addContactLink(links, "call", "tel:+" + international, "Apelează " + record.name, phoneIcon);
+        const message = "Bună " + record.firstName + ", te pot contacta un minut?";
+        addContactLink(links, "whatsapp", "https://wa.me/" + international + "?text=" + encodeURIComponent(message), "Trimite mesaj WhatsApp către " + record.name, whatsappIcon);
+        addText(contactCell, "span", "phone-number", record.phone);
+      } else {
+        addText(contactCell, "span", "phone-number", "Număr indisponibil");
+      }
+      contactCell.appendChild(links);
+      mainRow.appendChild(contactCell);
+
+      const actionRow = document.createElement("tr");
+      actionRow.className = "contact-actions";
+      actionRow.dataset.id = record.id;
+      actionRow.dataset.state = state;
+      const actionCell = document.createElement("td");
+      actionCell.colSpan = 3;
+      const layout = document.createElement("div");
+      layout.className = "action-layout";
+      addText(layout, "span", "status-caption", state === "new" ? "Status: De contactat" : "Status: " + stateLabels[state]);
+      const buttons = document.createElement("div");
+      buttons.className = "status-buttons";
+      for (const [value, label] of [
+        ["not-interested", "Nu este interesat"],
+        ["interested", "Este interesat"],
+        ["signed", "Contract semnat"]
+      ]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "status-button";
+        button.dataset.status = value;
+        button.textContent = label;
+        button.setAttribute("aria-pressed", String(state === value));
+        button.disabled = state === "not-interested";
+        buttons.appendChild(button);
+      }
+      layout.appendChild(buttons);
+      if (state === "not-interested") {
+        const restore = document.createElement("button");
+        restore.type = "button";
+        restore.className = "restore-button";
+        restore.dataset.restore = "true";
+        restore.textContent = "Reactivează contactul";
+        layout.appendChild(restore);
+      }
+      actionCell.appendChild(layout);
+      actionRow.appendChild(actionCell);
+
+      const spacerRow = document.createElement("tr");
+      spacerRow.className = "contact-spacer";
+      spacerRow.dataset.id = record.id;
+      const spacerCell = document.createElement("td");
+      spacerCell.colSpan = 3;
+      spacerRow.appendChild(spacerCell);
+
+      const searchText = [
+        record.name, record.city, record.school, record.phone, record.id,
+        record.started, record.completed, record.modified, record.sourceName
+      ].join(" ").toLocaleLowerCase("ro");
+      mainRow.dataset.search = searchText;
+      actionRow.dataset.search = searchText;
+      spacerRow.dataset.search = searchText;
+      return [mainRow, actionRow, spacerRow];
+    }
+    function updateMetrics() {
+      const counts = { total: records.length, new: 0, interested: 0, signed: 0 };
+      for (const record of records) {
+        const state = statuses[record.id] || "new";
+        if (state === "interested") counts.interested++;
+        else if (state === "signed") counts.signed++;
+        else if (state === "new") counts.new++;
+      }
+      document.getElementById("metric-total").textContent = counts.total;
+      document.getElementById("metric-new").textContent = counts.new;
+      document.getElementById("metric-interested").textContent = counts.interested;
+      document.getElementById("metric-signed").textContent = counts.signed;
+    }
+    function applyFilters() {
+      const query = searchInput.value.trim().toLocaleLowerCase("ro");
+      const selected = filterSelect.value;
+      let shown = 0;
+      const visibleById = new Map();
+      for (const record of records) {
+        const state = statuses[record.id] || "new";
+        const text = [
+          record.name, record.city, record.school, record.phone, record.id,
+          record.started, record.completed, record.modified, record.sourceName
+        ].join(" ").toLocaleLowerCase("ro");
+        const matchesText = !query || text.includes(query);
+        const matchesState = selected === "all" ||
+          (selected === "new" ? state === "new" : state === selected);
+        const visible = matchesText && matchesState;
+        visibleById.set(record.id, visible);
+        if (visible) shown++;
+      }
+      for (const row of tableBody.querySelectorAll("tr[data-id]")) row.hidden = !visibleById.get(row.dataset.id);
+      document.getElementById("visible-count").textContent = shown + (shown === 1 ? " rezultat" : " rezultate");
+      document.getElementById("empty").classList.toggle("visible", shown === 0);
+    }
+    function refresh() {
+      tableBody.textContent = "";
+      for (const record of records) {
+        for (const row of renderRecord(record)) tableBody.appendChild(row);
+      }
+      updateMetrics();
+      applyFilters();
+    }
+    tableBody.addEventListener("click", event => {
+      const target = event.target.closest("button");
+      if (!target) return;
+      const row = target.closest("tr[data-id]");
+      if (!row) return;
+      const id = row.dataset.id;
+      const state = statuses[id] || "new";
+      if (target.dataset.restore) delete statuses[id];
+      else if (target.dataset.status && state !== "not-interested") statuses[id] = target.dataset.status;
+      else return;
+      persistStatuses();
+      refresh();
+    });
+    searchInput.addEventListener("input", applyFilters);
+    filterSelect.addEventListener("change", applyFilters);
+    loadStatuses();
+    refresh();
+  </script>
+</body>
+</html>
